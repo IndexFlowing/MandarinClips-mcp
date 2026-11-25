@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/mandarinclips-mcp.svg?style=flat-square&color=E53E3E)](https://www.npmjs.com/package/mandarinclips-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 [![MCP](https://img.shields.io/badge/Protocol-Model%20Context%20Protocol-purple.svg?style=flat-square)](https://modelcontextprotocol.io)
+[![MandarinClips MCP connector](https://glama.ai/mcp/connectors/com.mandarinclips/mandarin-clips-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.mandarinclips/mandarin-clips-mcp)
 
 Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for **[MandarinClips](https://www.mandarinclips.com)** — the linguistic cinema corpus designed for Chinese language educators (TCSL) and advanced learners.
 

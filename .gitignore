@@ -18,3 +18,7 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 私钥.txt
+
+# 目录提交追踪文档（本地留存，不公开发布）
+SUBMISSIONS.md
+
