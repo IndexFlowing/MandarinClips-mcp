@@ -13,7 +13,7 @@ const WEB_BASE = (process.env.MANDARINCLIPS_WEB_BASE || "https://www.mandarincli
 // 初始化 MCP 服务实例
 const server = new McpServer({
   name: "mandarinclips-mcp",
-  version: "1.1.0",
+  version: "1.1.1",
 });
 
 // 通用 HTTP 请求辅助函数
@@ -320,18 +320,18 @@ server.tool(
   },
   async ({ slug }) => {
     try {
+      type WordSummary = {
+        text: string;
+        slug: string;
+        pinyin?: string;
+        meaning?: string;
+      };
       const res = await fetchApi<{
         success: boolean;
-        data: {
-          word: {
-            id: number;
-            text: string;
-            slug: string;
-            pinyin?: string;
-            meaning?: string;
-            clip_count: number;
-          };
-          levels: number[];
+        data: (
+          | (WordSummary & { hsk_levels: number[] })
+          | { word: WordSummary; levels: number[] }
+        ) & {
           clips: Array<{
             id: string;
             text_zh: string;
@@ -343,9 +343,11 @@ server.tool(
         };
       }>(`/words/${slug}`);
 
-      const w = res.data.word;
+      const data = res.data;
+      const w = "word" in data ? data.word : data;
+      const levels = "levels" in data ? data.levels : data.hsk_levels;
       const wordUrl = `${WEB_BASE}/word/${w.slug}`;
-      const levelsBadge = res.data.levels.length > 0 ? ` [HSK Level ${res.data.levels.join(", ")}]` : "";
+      const levelsBadge = levels.length > 0 ? ` [HSK Level ${levels.join(", ")}]` : "";
 
       let markdown = `### 📖 Mandarin Vocabulary Profile: "${w.text}"${levelsBadge}\n`;
       markdown += `- **Pinyin**: *${w.pinyin || "—"}*\n`;
